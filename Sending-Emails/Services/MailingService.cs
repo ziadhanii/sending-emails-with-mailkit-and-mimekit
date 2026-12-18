@@ -26,7 +26,7 @@ namespace Sending_Emails.Services
             {
                 await smtpClient.ConnectAsync(_mailSettings.Host, _mailSettings.Port, SecureSocketOptions.StartTls);
                 await smtpClient.AuthenticateAsync(_mailSettings.Email, _mailSettings.Password);
-                await smtpClient.SendAsync(emailMessage);
+                await smtpClient.SendAsync(new SmtpSendRequest(emailMessage));
             }
             catch (Exception ex)
             {
