@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      # Development keeps the Swagger UI on, so opening localhost:8080 shows the API.
+      # Set ASPNETCORE_ENVIRONMENT=Production for a real deployment.
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      EmailSettings__Host: ${SMTP_HOST:-smtp.gmail.com}
+      EmailSettings__Port: ${SMTP_PORT:-587}
+      EmailSettings__Email: ${SMTP_EMAIL:-}
+      EmailSettings__Password: ${SMTP_PASSWORD:-}
+      EmailSettings__DisplayName: ${SMTP_DISPLAY_NAME:-}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

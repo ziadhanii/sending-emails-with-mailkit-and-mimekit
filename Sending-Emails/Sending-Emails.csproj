@@ -14,7 +14,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Templates\" />
+    <!-- The welcome-mail endpoint reads this from the content root at runtime, so it has
+         to reach the publish output (and therefore the container image). -->
+    <Content Include="Templates\EmailTemplate.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
